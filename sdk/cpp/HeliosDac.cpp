@@ -1333,6 +1333,9 @@ int HeliosDac::HeliosDacUsbDevice::GetStatus()
 		{
 			if (ctrlBuffer2[0] == 0x83) //STATUS ID
 			{
+				if (errorLimitCountdown < errorLimitResetValue)
+					errorLimitCountdown += 1;
+
 				if (ctrlBuffer2[1] == 0)
 					return 0;
 				else
